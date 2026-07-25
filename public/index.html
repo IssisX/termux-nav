@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101216">
+  <meta name="color-scheme" content="dark">
+  <title>TERMUX//NAV</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.5 10v10h13V10M9.5 20v-6h5v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5"/><path d="M19 11a7 7 0 10.2 5.4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 5v14M5 8l3-3 3 3M16 19V5M13 16l3 3 3-3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.7 6.1A10 10 0 0112 6c6 0 9.5 6 9.5 6a15 15 0 01-2.1 2.7M6.2 7.2C3.8 9 2.5 12 2.5 12s3.5 6 9.5 6a9 9 0 003-.5M9.9 9.9a3 3 0 004.2 4.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M10 11l-2 2 2 2M14 11l2 2-2 2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
+    <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9l-2 10H4z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 3 3 3-3 5 5"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="1"/><path d="M17 10l4-3v10l-4-3z"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M8 16h8M8 12h5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 4h16v5H4zM6 9v11h12V9M10 13h4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6M7 17l-1 1a4 4 0 01-6-6l4-4a4 4 0 016 0M17 7l1-1a4 4 0 016 6l-4 4a4 4 0 01-6 0"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4.5-1 10-10-3.5-3.5-10 10zM13.5 7l3.5 3.5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v6h8V4M8 20v-6h8v6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5h6v3H9z"/><path d="M8 6H5v15h14V6h-3"/></symbol>
+    <symbol id="i-rename" viewBox="0 0 24 24"><path d="M5 6h14M12 6v12M8 18h8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 9V4l4 4"/><path d="M5 8a8 8 0 11-1 7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </svg>
+
+  <div id="app" class="app">
+    <header class="topbar">
+      <button id="brand" class="brand" type="button" title="Home">
+        <span class="brand-mark">T//N</span>
+        <span class="brand-name">TERMUX<span>//NAV</span></span>
+      </button>
+
+      <nav class="nav-controls" aria-label="Directory history">
+        <button id="back-btn" class="icon-btn" type="button" title="Back" disabled><svg><use href="#i-arrow-left"/></svg></button>
+        <button id="forward-btn" class="icon-btn" type="button" title="Forward" disabled><svg><use href="#i-arrow-right"/></svg></button>
+        <button id="up-btn" class="icon-btn" type="button" title="Parent directory" disabled><svg><use href="#i-up"/></svg></button>
+      </nav>
+
+      <form id="address-form" class="address-form" autocomplete="off">
+        <svg class="address-icon"><use href="#i-folder-open"/></svg>
+        <input id="address-input" type="text" aria-label="Current path" spellcheck="false">
+        <button class="address-go" type="submit">Go</button>
+      </form>
+
+      <form id="search-form" class="search-form" autocomplete="off">
+        <svg><use href="#i-search"/></svg>
+        <input id="search-input" type="search" placeholder="Fuzzy search this tree" aria-label="Fuzzy search" spellcheck="false">
+        <label class="search-content-toggle" title="Include text file contents">
+          <input id="content-search" type="checkbox">
+          <span>Content</span>
+        </label>
+      </form>
+
+      <div class="top-actions">
+        <button id="new-btn" class="action-btn" type="button"><svg><use href="#i-plus"/></svg><span>New</span></button>
+        <label class="action-btn upload-btn" title="Upload files">
+          <svg><use href="#i-upload"/></svg><span>Upload</span>
+          <input id="upload-input" type="file" multiple hidden>
+        </label>
+        <button id="refresh-btn" class="icon-btn" type="button" title="Refresh"><svg><use href="#i-refresh"/></svg></button>
+      </div>
+    </header>
+
+    <main id="workspace" class="workspace mode-browser">
+      <section id="browser-pane" class="browser-pane">
+        <aside class="side-rail">
+          <div class="rail-section">
+            <div class="rail-label">Locations</div>
+            <nav id="root-list" class="rail-list"></nav>
+          </div>
+          <div class="rail-section rail-grow">
+            <div class="rail-label rail-label-row">
+              <span>Favorites</span>
+              <button id="favorite-current-btn" class="mini-icon-btn" type="button" title="Favorite current folder"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <nav id="favorite-list" class="rail-list"></nav>
+          </div>
+          <div class="rail-section">
+            <button id="trash-view-btn" class="rail-item" type="button">
+              <svg><use href="#i-trash"/></svg><span>Trash</span><span id="trash-count" class="rail-count"></span>
+            </button>
+          </div>
+          <div class="rail-foot">
+            <span id="server-mode">LOCAL</span>
+            <span id="version-label"></span>
+          </div>
+        </aside>
+
+        <section class="file-panel">
+          <div class="browser-toolbar">
+            <label class="select-all-wrap" title="Select all visible items">
+              <input id="select-all" type="checkbox">
+              <span class="custom-check"></span>
+            </label>
+            <div class="directory-summary">
+              <strong id="directory-title">Home</strong>
+              <span id="directory-meta">Loading…</span>
+            </div>
+            <div class="toolbar-actions">
+              <button id="paste-btn" class="toolbar-btn" type="button" hidden><svg><use href="#i-paste"/></svg><span>Paste</span></button>
+              <button id="hidden-btn" class="icon-btn" type="button" title="Show hidden files"><svg><use href="#i-eye-off"/></svg></button>
+              <button id="sort-btn" class="toolbar-btn" type="button"><svg><use href="#i-sort"/></svg><span id="sort-label">Name ↑</span></button>
+              <button id="filter-btn" class="icon-btn" type="button" title="Filter visible items"><svg><use href="#i-filter"/></svg></button>
+            </div>
+          </div>
+
+          <div id="filter-strip" class="filter-strip" hidden>
+            <input id="filter-input" type="search" placeholder="Filter current directory" spellcheck="false">
+            <button id="filter-clear-btn" class="icon-btn" type="button" title="Clear filter"><svg><use href="#i-close"/></svg></button>
+          </div>
+
+          <div class="file-columns" aria-hidden="true">
+            <span></span><span>Name</span><span>Size</span><span>Modified</span><span>Mode</span><span></span>
+          </div>
+
+          <div id="file-list" class="file-list" role="listbox" aria-label="Files" tabindex="0"></div>
+
+          <div id="search-summary" class="search-summary" hidden>
+            <span id="search-summary-text"></span>
+            <button id="close-search-btn" class="text-btn" type="button">Close search</button>
+          </div>
+
+          <div id="selection-bar" class="selection-bar" hidden>
+            <strong id="selection-count">0 selected</strong>
+            <div>
+              <button id="copy-btn" class="toolbar-btn" type="button"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+              <button id="cut-btn" class="toolbar-btn" type="button"><svg><use href="#i-cut"/></svg><span>Move</span></button>
+              <button id="selection-download-btn" class="toolbar-btn" type="button"><svg><use href="#i-download"/></svg><span>Download</span></button>
+              <button id="selection-trash-btn" class="toolbar-btn danger-soft" type="button"><svg><use href="#i-trash"/></svg><span>Trash</span></button>
+              <button id="clear-selection-btn" class="icon-btn" type="button" title="Clear selection"><svg><use href="#i-close"/></svg></button>
+            </div>
+          </div>
+
+          <footer class="pane-status">
+            <span id="left-status">Ready</span>
+            <span id="watch-status">WATCH: —</span>
+          </footer>
+        </section>
+      </section>
+
+      <div id="splitter" class="splitter" role="separator" aria-label="Resize panes" aria-orientation="vertical" tabindex="0"></div>
+
+      <section id="preview-pane" class="preview-pane">
+        <header class="preview-header">
+          <div class="preview-heading">
+            <div class="preview-name-row">
+              <strong id="preview-name">No selection</strong>
+              <span id="preview-kind" class="kind-badge">—</span>
+            </div>
+            <div id="preview-path" class="preview-path">Select a file or directory</div>
+          </div>
+          <div class="preview-actions">
+            <button id="edit-btn" class="toolbar-btn" type="button" disabled><svg><use href="#i-edit"/></svg><span>Edit</span></button>
+            <button id="save-btn" class="toolbar-btn primary" type="button" disabled><svg><use href="#i-save"/></svg><span>Save</span></button>
+            <button id="download-btn" class="icon-btn" type="button" title="Download" disabled><svg><use href="#i-download"/></svg></button>
+            <button id="more-btn" class="icon-btn" type="button" title="More actions" disabled><svg><use href="#i-more"/></svg></button>
+          </div>
+        </header>
+
+        <div id="preview-meta" class="preview-meta">
+          <span>SIZE —</span><span>MODIFIED —</span><span>MODE —</span>
+        </div>
+
+        <div id="preview-stage" class="preview-stage">
+          <div class="empty-preview">
+            <svg><use href="#i-file-code"/></svg>
+            <h2>Browse. Inspect. Edit.</h2>
+            <p>Local-only file operations with no cloud, CDN, framework, or runtime dependency beyond Node.js.</p>
+            <div class="shortcut-grid">
+              <kbd>/</kbd><span>Search</span><kbd>N</kbd><span>New</span>
+              <kbd>Ctrl S</kbd><span>Save</span><kbd>F2</kbd><span>Rename</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="find-bar" class="find-bar" hidden>
+          <input id="find-input" type="search" placeholder="Find in file" spellcheck="false">
+          <span id="find-count">0 / 0</span>
+          <button id="find-prev-btn" class="icon-btn" type="button" title="Previous match"><svg><use href="#i-up"/></svg></button>
+          <button id="find-next-btn" class="icon-btn" type="button" title="Next match"><svg><use href="#i-chevron-down"/></svg></button>
+          <button id="find-close-btn" class="icon-btn" type="button" title="Close"><svg><use href="#i-close"/></svg></button>
+        </div>
+
+        <div id="editor-wrap" class="editor-wrap" hidden>
+          <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+          <textarea id="editor" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="File editor"></textarea>
+        </div>
+
+        <footer class="pane-status preview-status">
+          <span id="right-status">UTF-8</span>
+          <span id="cursor-status">Ln 1, Col 1</span>
+        </footer>
+      </section>
+    </main>
+
+    <nav id="mobile-tabs" class="mobile-tabs" aria-label="Pane switcher">
+      <button type="button" data-pane="browser" class="active"><svg><use href="#i-folder"/></svg><span>Files</span></button>
+      <button type="button" data-pane="preview"><svg><use href="#i-file-code"/></svg><span>Preview</span></button>
+    </nav>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <div id="context-menu" class="context-menu" hidden>
+    <button type="button" data-action="open"><svg><use href="#i-folder-open"/></svg>Open</button>
+    <button type="button" data-action="edit"><svg><use href="#i-edit"/></svg>Edit</button>
+    <button type="button" data-action="download"><svg><use href="#i-download"/></svg>Download</button>
+    <button type="button" data-action="favorite"><svg><use href="#i-star"/></svg>Favorite</button>
+    <hr>
+    <button type="button" data-action="copy"><svg><use href="#i-copy"/></svg>Copy</button>
+    <button type="button" data-action="cut"><svg><use href="#i-cut"/></svg>Move</button>
+    <button type="button" data-action="rename"><svg><use href="#i-rename"/></svg>Rename</button>
+    <button type="button" data-action="chmod"><svg><use href="#i-terminal"/></svg>Permissions</button>
+    <button type="button" data-action="path"><svg><use href="#i-link"/></svg>Copy path</button>
+    <button type="button" data-action="properties"><svg><use href="#i-info"/></svg>Properties</button>
+    <hr>
+    <button type="button" data-action="trash" class="danger"><svg><use href="#i-trash"/></svg>Move to trash</button>
+    <button type="button" data-action="delete" class="danger"><svg><use href="#i-close"/></svg>Delete permanently</button>
+  </div>
+
+  <dialog id="input-dialog" class="dialog">
+    <form method="dialog" id="input-dialog-form">
+      <div class="dialog-head">
+        <h2 id="input-dialog-title">Input</h2>
+        <button class="icon-btn dialog-close" value="cancel" type="submit" title="Cancel"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <p id="input-dialog-note" class="dialog-note"></p>
+      <label id="input-dialog-label" for="input-dialog-input">Value</label>
+      <input id="input-dialog-input" type="text" spellcheck="false">
+      <div class="dialog-actions">
+        <button class="button-secondary" value="cancel" type="submit">Cancel</button>
+        <button class="button-primary" value="ok" type="submit">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog">
+    <form method="dialog" id="confirm-dialog-form">
+      <div class="dialog-head">
+        <h2 id="confirm-dialog-title">Confirm</h2>
+        <button class="icon-btn dialog-close" value="cancel" type="submit" title="Cancel"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <p id="confirm-dialog-message" class="dialog-message"></p>
+      <label id="confirm-checkbox-wrap" class="confirm-check" hidden>
+        <input id="confirm-checkbox" type="checkbox">
+        <span id="confirm-checkbox-label"></span>
+      </label>
+      <div class="dialog-actions">
+        <button class="button-secondary" value="cancel" type="submit">Cancel</button>
+        <button id="confirm-dialog-ok" class="button-danger" value="ok" type="submit">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="new-dialog" class="dialog">
+    <form method="dialog" id="new-dialog-form">
+      <div class="dialog-head">
+        <h2>Create</h2>
+        <button class="icon-btn dialog-close" value="cancel" type="submit" title="Cancel"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="new-type-grid">
+        <button type="submit" value="file"><svg><use href="#i-file"/></svg><strong>New file</strong><span>Create and open in editor</span></button>
+        <button type="submit" value="directory"><svg><use href="#i-folder"/></svg><strong>New folder</strong><span>Create a directory here</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="info-dialog" class="dialog info-dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2>Properties</h2>
+        <button class="icon-btn dialog-close" value="close" type="submit"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <dl id="info-list" class="info-list"></dl>
+      <div class="dialog-actions">
+        <button class="button-primary" value="close" type="submit">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

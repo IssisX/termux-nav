@@ -1,0 +1,15 @@
+{
+  "name": "termux-nav",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Zero-dependency local Termux file workstation optimized for Samsung Galaxy Fold devices",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check server.js && node --check public/app.js && npm test"
+  },
+  "engines": { "node": ">=18.17" },
+  "license": "MIT"
+}

@@ -1,0 +1,4 @@
+node_modules/
+npm-debug.log*
+.termux-nav/
+.DS_Store
